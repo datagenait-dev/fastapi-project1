@@ -1,19 +1,29 @@
 from fastapi import FastAPI
-import os
 
 app = FastAPI()
 
-SECRET_KEY = os.getenv("SECRET_KEY")
 
 @app.get("/")
 def home():
+    return {"message": "Welcome to FastAPI"}
+
+
+@app.get("/about")
+def about():
+    return {"about": "This is my FastAPI project"}
+
+
+@app.get("/contact")
+def contact():
     return {
-        "message": "API is running",
-        "secret_loaded": SECRET_KEY is not None
+        "email": "datagenait@gmail.com",
+        "phone": "1234567890"
     }
 
-@app.get("/hello")
-def hello():
-    return {
-        "message": "Hello World"
-    }
+
+@app.get("/users")
+def users():
+    return [
+        {"id": 1, "name": "Deni"},
+        {"id": 2, "name": "Ravi"}
+    ]
